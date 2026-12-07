@@ -1,0 +1,174 @@
+@font-face { font-family: Sora; src: url(fonts/sora-latin-300-normal.woff2) format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: Sora; src: url(fonts/sora-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Sora; src: url(fonts/sora-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Sora; src: url(fonts/sora-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+/* Flip angle animates on its own, so live tilt never lags behind a transition. */
+@property --flip { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+:root {
+  --blue: #0D3C99;
+  --signal: #0A72D1;
+  --ink: #0B2550;
+  --mist: #C5D0E6;
+  --night: #061A44;
+  --sky: #7FB2EC;
+  --spring: cubic-bezier(.2, .85, .25, 1.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { background: var(--night); color: #fff; font-family: Sora, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+body {
+  min-height: 100svh;
+  background:
+    radial-gradient(70% 45% at 50% 22%, rgba(13, 60, 153, .9), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgba(10, 114, 209, .18), transparent 70%),
+    var(--night);
+}
+
+.stage {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: max(28px, env(safe-area-inset-top)) 22px max(32px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* never wider than the screen */
+  gap: 28px;
+}
+img { max-width: 100%; }
+
+/* ---------- The card ---------- */
+.scene { perspective: 1100px; padding-top: 18px; }
+
+.card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1050 / 600;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip)));
+  transition: --flip 900ms var(--spring);
+  animation: arrive 1100ms var(--spring) backwards;
+}
+.card.flipped { --flip: 180deg; }
+.card:focus-visible { outline: 3px solid var(--sky); outline-offset: 6px; }
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) inset;
+}
+.face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.face.back { transform: rotateY(180deg); }
+
+/* Paper thickness: a few stacked layers behind the faces. */
+.edge, .edge::before, .edge::after {
+  position: absolute; inset: 0; border-radius: inherit; content: '';
+  background: linear-gradient(90deg, #c9d3e6, #8796b5);
+}
+.edge { transform: translateZ(-1px); }
+.edge::before { transform: translateZ(-1px); }
+.edge::after { transform: translateZ(-2px); }
+
+/* Light that follows the tilt, plus the one-time sweep after arrival. */
+.glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  transform: translateZ(1px);
+  background: radial-gradient(60% 80% at var(--gx) var(--gy), rgba(255, 255, 255, .28), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.glare::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: overlay;
+  animation: sweep 1100ms 950ms ease-in-out both;
+}
+
+.floor {
+  height: 26px; margin: 14px 12% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent);
+  transform: translateX(calc(var(--ry-num, 0) * -1.2px)) scaleX(calc(1 - var(--lift, 0) * .1));
+  animation: floor-in 1100ms var(--spring) backwards;
+}
+
+@keyframes arrive {
+  from { transform: translateY(46vh) rotateX(70deg) rotateZ(-6deg) scale(.82); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes sweep { to { background-position: -120% 0; } }
+@keyframes floor-in { from { opacity: 0; transform: scaleX(.4); } }
+
+.hint { text-align: center; font-size: 13px; color: rgba(255, 255, 255, .55); margin-top: -12px; transition: opacity .4s; }
+.hint.gone { opacity: 0; }
+
+/* ---------- Who ---------- */
+.who { text-align: center; }
+.who h1 { display: grid; line-height: 1.05; }
+.who .family { font-weight: 300; font-size: 22px; color: var(--mist); }
+.who .given { font-weight: 700; font-size: 40px; letter-spacing: -.03em; }
+.who .role { margin-top: 10px; font-size: 15px; color: var(--sky); }
+
+/* ---------- Actions ---------- */
+.actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.action {
+  display: grid; justify-items: center; gap: 8px;
+  color: #fff; text-decoration: none; font-size: 12.5px;
+  padding: 4px 0; border-radius: 14px;
+}
+.action .dot {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .08);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1) inset;
+  transition: transform .2s var(--spring), background .2s;
+}
+.action svg { width: 24px; height: 24px; }
+.action:active .dot { transform: scale(.9); background: rgba(255, 255, 255, .16); }
+.action:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+.primary, .secondary {
+  font: inherit; border: 0; cursor: pointer; width: 100%;
+  border-radius: 999px; padding: 17px 20px; font-size: 16px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: transform .2s var(--spring), filter .2s;
+}
+.primary { background: var(--signal); color: #fff; box-shadow: 0 12px 30px -12px rgba(10, 114, 209, .9); }
+.secondary { background: transparent; color: var(--mist); padding: 10px; font-weight: 400; font-size: 15px; }
+.primary:active, .secondary:active { transform: scale(.97); }
+.primary:focus-visible, .secondary:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+.buttons { display: grid; gap: 6px; }
+
+.foot { display: grid; justify-items: center; gap: 10px; padding-top: 8px; opacity: .7; }
+.foot img { width: 120px; }
+.foot a { color: var(--mist); font-size: 12px; text-decoration: none; }
+
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 20px); opacity: 0;
+  background: #fff; color: var(--ink); font-size: 14px; font-weight: 600;
+  padding: 12px 18px; border-radius: 999px; transition: .3s var(--spring); pointer-events: none;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* Details arrive once the card has landed: one sequence, not per-section effects. */
+.after-card { animation: settle 700ms 700ms ease-out backwards; }
+@keyframes settle { from { opacity: 0; transform: translateY(14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .floor, .after-card, .glare::after { animation: none; }
+  .card { transition: none; }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chiliveri Arunkumar · Weboplixx</title>
+  <meta name="description" content="Co-founder, Weboplixx. Call, WhatsApp, email or save my contact.">
+  <meta name="theme-color" content="#061A44">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Chiliveri Arunkumar, Co-founder at Weboplixx">
+  <meta property="og:description" content="Tap to call, WhatsApp, email or save my contact.">
+  <meta property="og:image" content="https://chiliveriarunkumar.github.io/cards/arun/front.jpg">
+  <meta property="og:url" content="https://chiliveriarunkumar.github.io/cards/arun/">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/card.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="scene">
+      <button class="card" data-card3d aria-label="Flip the card" aria-pressed="false">
+        <span class="edge"></span>
+        <span class="face front"><img data-front src="front.jpg" width="1050" height="600" alt="Weboplixx visiting card, front" fetchpriority="high"></span>
+        <span class="face back"><img data-back src="back.jpg" width="1050" height="600" alt="Visiting card back with contact details"></span>
+        <span class="glare"></span>
+      </button>
+      <div class="floor"></div>
+    </div>
+    <p class="hint">Tap the card to flip it</p>
+
+    <div class="after-card stage" style="padding:0">
+      <section class="who" aria-labelledby="name">
+        <h1 id="name"><span class="family" data-family>Chiliveri</span><span class="given" data-given>Arunkumar</span></h1>
+        <p class="role" data-role>Co-founder, Weboplixx</p>
+      </section>
+
+      <nav class="actions" aria-label="Contact">
+        <a class="action" data-call href="tel:+916304707047"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>Call</a>
+        <a class="action" data-whatsapp href="https://wa.me/916304707047" target="_blank" rel="noopener"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.4 1.8 1.9 3.6 3.9 4.6l1.1-1.1 1.8.8c-.2 1-1 1.7-2 1.7a6.6 6.6 0 0 1-6.3-6.3c0-1 .7-1.8 1.7-2l.8 1.8z"/></svg></span>WhatsApp</a>
+        <a class="action" data-mail href="mailto:arun.ch@weboplixx.in"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>Email</a>
+        <a class="action" data-web href="https://weboplixx.in" target="_blank" rel="noopener"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Website</a>
+      </nav>
+
+      <div class="buttons">
+        <button class="primary" data-save><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Save contact</button>
+        <button class="secondary" data-share>Share this card</button>
+      </div>
+
+      <footer class="foot">
+        <img src="../assets/logo-white.svg" alt="Weboplixx" width="120" height="24">
+        <a href="https://weboplixx.in">weboplixx.in</a>
+      </footer>
+    </div>
+  </main>
+  <script type="module">
+    import { initCards, initContactPage } from '../assets/card.js';
+    initCards();
+    initContactPage().catch(() => {}); // the HTML above already holds working fallbacks
+  </script>
+</body>
+</html>
