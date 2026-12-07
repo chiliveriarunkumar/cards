@@ -1,7 +1,6 @@
 # Weboplixx visiting cards
 
 Live card: https://chiliveriarunkumar.github.io/cards/arun/
-Design options: https://chiliveriarunkumar.github.io/cards/designs/
 
 ## Change your card design
 
