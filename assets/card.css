@@ -20,12 +20,41 @@
 
 html { background: var(--night); color: #fff; font-family: Sora, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 
-body {
-  min-height: 100svh;
-  background:
-    radial-gradient(70% 45% at 50% 22%, rgba(13, 60, 153, .9), transparent 70%),
-    radial-gradient(60% 40% at 50% 100%, rgba(10, 114, 209, .18), transparent 70%),
-    var(--night);
+body { min-height: 100svh; background: var(--night); }
+
+/* ---------- Living background: brand-blue aurora + floating logo marks ---------- */
+.backdrop { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.stage { position: relative; z-index: 1; }
+
+.aurora {
+  position: absolute; border-radius: 50%;
+  width: 120vmax; height: 120vmax; left: 50%; top: 50%;
+  margin: -60vmax 0 0 -60vmax;
+  will-change: transform;
+}
+.a1 { background: radial-gradient(closest-side, rgba(13, 60, 153, .62), transparent); animation: drift1 26s ease-in-out infinite alternate; }
+.a2 { background: radial-gradient(closest-side, rgba(10, 114, 209, .38), transparent); animation: drift2 21s ease-in-out infinite alternate; }
+.a3 { background: radial-gradient(closest-side, rgba(197, 208, 230, .10), transparent); animation: drift3 31s ease-in-out infinite alternate; }
+@keyframes drift1 { from { transform: translate(-18vw, -38vh) scale(.75); } to { transform: translate(14vw, -24vh) scale(.9); } }
+@keyframes drift2 { from { transform: translate(30vw, 30vh) scale(.55); } to { transform: translate(-26vw, 10vh) scale(.7); } }
+@keyframes drift3 { from { transform: translate(-30vw, 20vh) scale(.5); } to { transform: translate(24vw, -10vh) scale(.62); } }
+
+/* Each mark: outer span follows the phone tilt (parallax by depth), inner one floats up. */
+.mark-p {
+  position: absolute; left: var(--x); top: 0; bottom: 0; width: var(--s);
+  transform: translate3d(calc(var(--px, 0) * var(--d) * -1.4px), calc(var(--py, 0) * var(--d) * 1.4px), 0);
+}
+.mark-f {
+  position: absolute; left: 0; bottom: -12%; width: 100%; aspect-ratio: 860 / 928;
+  background: url(mark.svg) center / contain no-repeat;
+  opacity: var(--o);
+  animation: rise var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+@keyframes rise {
+  from { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(14px, -62svh, 0) rotate(6deg); }
+  to { transform: translate3d(-6px, -124svh, 0) rotate(-4deg); }
 }
 
 .stage {
@@ -169,6 +198,7 @@ img { max-width: 100%; }
 @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .floor, .after-card, .glare::after { animation: none; }
+  .card, .floor, .after-card, .glare::after, .aurora { animation: none; }
+  .mark-f { display: none; }
   .card { transition: none; }
 }

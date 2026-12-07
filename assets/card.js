@@ -4,6 +4,27 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAX_TILT = 14; // degrees
 const SMOOTH = 0.12; // 0..1, lower = smoother
 
+const MARKS = 14;
+
+/** Floating logo marks behind the page; positions are fixed per load. */
+export function initBackdrop() {
+  const host = document.querySelector('.backdrop');
+  if (!host || reduceMotion) return;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < MARKS; i++) {
+    const depth = 0.3 + rnd() * 1.4; // nearer marks are bigger, brighter and move more
+    const p = document.createElement('span');
+    p.className = 'mark-p';
+    p.style.cssText = `--x:${(i / MARKS) * 100 + rnd() * 5}%;--s:${Math.round(10 + depth * 22)}px;--d:${depth.toFixed(2)}`;
+    const f = document.createElement('span');
+    f.className = 'mark-f';
+    f.style.cssText = `--o:${(0.05 + depth * 0.07).toFixed(2)};--dur:${Math.round(38 - depth * 12)}s;--delay:-${Math.round(rnd() * 40)}s`;
+    p.append(f);
+    host.append(p);
+  }
+}
+
 /** Wires every [data-card3d] element on the page. */
 export function initCards() {
   const cards = [...document.querySelectorAll('[data-card3d]')];
@@ -46,6 +67,7 @@ export function initCards() {
     DeviceOrientationEvent.requestPermission().catch(() => {});
   }
 
+  const root = document.documentElement.style;
   (function frame() {
     now.x += (target.x - now.x) * SMOOTH;
     now.y += (target.y - now.y) * SMOOTH;
@@ -56,6 +78,8 @@ export function initCards() {
       card.style.setProperty('--gy', `${30 - now.x * 3}%`);
       card.parentElement?.style.setProperty('--ry-num', now.y.toFixed(2));
     }
+    root.setProperty('--px', now.y.toFixed(2));
+    root.setProperty('--py', now.x.toFixed(2));
     requestAnimationFrame(frame);
   })();
 }
